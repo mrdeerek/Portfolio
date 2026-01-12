@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from '@react-three/fiber';
-import { ScrollControls, Scroll, useScroll, Stars, Float, RoundedBox, Text, MeshWobbleMaterial } from '@react-three/drei';
+import { ScrollControls, Scroll, useScroll, Stars, RoundedBox, Text } from '@react-three/drei';
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import * as THREE from 'three';
@@ -7,6 +7,7 @@ import { FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 import Navbar from './Navbar';
 import ProjectCard from './ProjectCard';
+import type { ProjectCardProps } from './ProjectCard';
 
 function GreetingRobot() {
   const robotGroup = useRef<THREE.Group>(null);
@@ -169,9 +170,9 @@ function GreetingRobot() {
   );
 }
 
-function PaticlesBackground() {
+function ParticlesBackground() {
   const ref = useRef<THREE.Group>(null);
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (ref.current) {
       ref.current.rotation.y -= delta * 0.02
       ref.current.rotation.x -= delta * 0.01
@@ -186,7 +187,7 @@ function PaticlesBackground() {
 }
 
 function Scene() {
-  const scroll = useScroll();
+  useScroll();
 
   useFrame(() => {
     // Optional: Parallax or scroll-based animations
@@ -198,12 +199,12 @@ function Scene() {
       <directionalLight position={[10, 10, 5]} intensity={2} color="#afeeee" />
       <pointLight position={[-10, -10, -5]} intensity={1} color="#ff00ff" />
       <GreetingRobot />
-      <PaticlesBackground />
+      <ParticlesBackground />
     </>
   );
 }
 
-const baseProjects = [
+const baseProjects: ProjectCardProps[] = [
   {
     title: "AI World Routes",
     description: "AI-powered travel planner that generates personalized itineraries using user preferences. Built with a modern stack for high performance and scalability.",
@@ -270,7 +271,7 @@ const baseProjects = [
 ];
 
 // Use only the real projects (7 items), leaving the last 2 spots in the 3x3 grid blank
-const projects = baseProjects;
+const projects: ProjectCardProps[] = baseProjects;
 
 function PortfolioContent() {
   const [showAll, setShowAll] = useState(false);
@@ -284,7 +285,7 @@ function PortfolioContent() {
 
     // TODO: Replace with your actual SERVICE_ID, TEMPLATE_ID, and PUBLIC_KEY from EmailJS
     emailjs.sendForm('service_id', 'template_id', form.current!, 'public_key')
-      .then((result) => {
+      .then(() => {
         setLoading(false);
         alert("Message sent! I'll get back to you soon.");
         (e.target as HTMLFormElement).reset();
@@ -311,7 +312,6 @@ function PortfolioContent() {
         </p>
       </section>
 
-      {/* Section: About */}
       {/* Section: About */}
       <section id="about" className="section" style={{ padding: '0 10vw', alignItems: 'center', justifyContent: 'center' }}>
         <div className="about-container">

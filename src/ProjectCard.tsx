@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FiGithub, FiExternalLink } from 'react-icons/fi';
 import './ProjectCard.css';
 
-interface ProjectCardProps {
+export interface ProjectCardProps {
     title: string;
     description: string;
     techStack: string[];
