@@ -1,9 +1,9 @@
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ScrollControls, Scroll, useScroll, Stars, RoundedBox, Text } from '@react-three/drei';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import * as THREE from 'three';
-import { FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaInstagram, FaLinkedin, FaGithub, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
 import Navbar from './Navbar';
 import ProjectCard from './ProjectCard';
@@ -284,6 +284,7 @@ function PortfolioContent() {
     setLoading(true);
 
     // TODO: Replace with your actual SERVICE_ID, TEMPLATE_ID, and PUBLIC_KEY from EmailJS
+    // NOTE: Configure your EmailJS Template to send email to "kunalraj845454@gmail.com"
     emailjs.sendForm('service_id', 'template_id', form.current!, 'public_key')
       .then(() => {
         setLoading(false);
@@ -299,6 +300,7 @@ function PortfolioContent() {
   return (
     <>
       {/* Section 1: Intro */}
+      {/* Section 1: Intro */}
       <section id="home" className="section section-left" style={{ paddingLeft: '10vw' }}>
         <h1 style={{ color: '#fff' }}>
           Hi, I'm <span style={{ color: '#00cec9' }}>Kunal Raj</span>
@@ -307,8 +309,8 @@ function PortfolioContent() {
           Frontend Developer <br /> <span style={{ fontSize: '1.5rem', opacity: 0.8 }}>& Business Development Associate</span>
         </h2>
         <p style={{ maxWidth: '600px', fontSize: '1.2rem', marginTop: '30px', lineHeight: '1.6' }}>
-          Specializing in React.js, modern web technologies, and strategic business growth.
-          Transforming complex problems into elegant, interactive solutions while driving business value.
+          Specializing in React.js and modern web ecosystems, I bridge the gap between technical innovation and strategic growth.
+          I transform complex challenges into elegant, high-performance interactive solutions that drive tangible business value.
         </p>
       </section>
 
@@ -317,6 +319,7 @@ function PortfolioContent() {
         <div className="about-container">
           {/* Text Content */}
           <motion.div
+            className="about-left"
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -326,10 +329,10 @@ function PortfolioContent() {
               About <span style={{ color: '#00cec9' }}>Me</span>
             </h1>
             <p style={{ fontSize: '1.2rem', lineHeight: '1.8', color: '#ccc', marginBottom: '30px' }}>
-              I'm a Frontend Developer & <b style={{ color: '#fff' }}>Business Development Associate</b> driven by the art of creating seamless web experiences and driving business growth.
-              My journey is fueled by a passion for <b style={{ color: '#fff' }}>React.js</b>, <b style={{ color: '#fff' }}>3D Web Design</b>, and crafting strategies that scale innovations.
+              I am a Frontend Developer and <b style={{ color: '#fff' }}>Business Development Associate</b> dedicated to crafting seamless digital experiences that accelerate business growth.
+              My work is fueled by a deep passion for <b style={{ color: '#fff' }}>React.js</b>, <b style={{ color: '#fff' }}>3D Web Design</b>, and scalable innovation strategies.
               <br /><br />
-              When I'm not coding, I'm analyzing market trends, building client relationships, or refining my design sensibilities to deliver holistic digital solutions.
+              Beyond the code, I focus on analyzing market trends, cultivating strong client relationships, and refining design aesthetics to deliver comprehensive, impact-driven digital solutions.
             </p>
 
             {/* Stats / Highlights */}
@@ -345,13 +348,13 @@ function PortfolioContent() {
             </div>
           </motion.div>
 
-          {/* Visual / Skills Card */}
+          {/* Visual / Skills Card - Right side */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="about-glass-card"
+            className="about-glass-card about-right"
           >
             {['React', 'TypeScript', 'Three.js', 'Next.js', 'Tailwind', 'Node.js', 'Express', 'MongoDB', 'Business Dev', 'Strategy', 'CRM', 'Comm.'].map((tech, i) => (
               <span key={i} style={{
@@ -381,18 +384,15 @@ function PortfolioContent() {
 
         <div className="experience-container">
 
-          {/* Vertical Line */}
-          <div className="timeline-line"></div>
-
           {/* Experience 1: Ecomlancers */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            whileHover={{ scale: 1.02, translateX: 10 }}
+            whileHover={{ scale: 1.05 }}
             transition={{ type: 'spring', stiffness: 300 }}
             className="experience-card"
-            style={{ borderLeft: '4px solid #00cec9' }}
+            style={{ borderTop: '4px solid #00cec9' }} // Changed to Top border for card look
           >
             <h3 style={{ fontSize: '1.8rem', color: '#fff', marginBottom: '5px' }}>Frontend Developer Intern</h3>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px', color: '#00cec9', fontWeight: 500 }}>
@@ -414,13 +414,13 @@ function PortfolioContent() {
 
           {/* Experience 2: Pregrad */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            whileHover={{ scale: 1.02, translateX: 10 }}
+            whileHover={{ scale: 1.05 }}
             transition={{ type: 'spring', stiffness: 300, delay: 0.1 }}
             className="experience-card"
-            style={{ borderLeft: '4px solid #a29bfe' }}
+            style={{ borderTop: '4px solid #a29bfe' }} // Changed to Top border for card look
           >
             <h3 style={{ fontSize: '1.8rem', color: '#fff', marginBottom: '5px' }}>Campus Ambassador</h3>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px', color: '#a29bfe', fontWeight: 500 }}>
@@ -491,24 +491,77 @@ function PortfolioContent() {
       </section>
 
       {/* Section 3: Contact */}
-      <section id="contact" className="section" style={{ padding: '0 10vw', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div className="contact-wrapper">
-          <h1 style={{ marginBottom: '30px', textAlign: 'center', fontSize: '2.5rem' }}>Let's Connect</h1>
-          <form ref={form} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }} onSubmit={sendEmail}>
+      <section id="contact" className="section" style={{ padding: '0 10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="contact-wrapper" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '50px', alignItems: 'start' }}>
+
+          {/* Left Column: Text & Info */}
+          <div style={{ textAlign: 'left' }}>
+            <h1 style={{
+              fontSize: '4rem',
+              fontWeight: '900',
+              marginBottom: '20px',
+              background: 'linear-gradient(to right, #8e2de2, #4a00e0, #e1306c, #f77f00)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              lineHeight: 1.1
+            }}>
+              Let's<br />talk
+            </h1>
+
+            <p style={{ fontSize: '1.1rem', color: '#ccc', lineHeight: '1.6', marginBottom: '40px' }}>
+              I'm currently available to take on new projects and jobs, so feel free to
+              send a message about anything that you want me to work on. You
+              can contact anytime.
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '25px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '15px', color: '#fff', fontSize: '1.1rem' }}>
+                <FaEnvelope style={{ color: '#ccc', fontSize: '1.3rem' }} />
+                <span>kunalraj845454@gmail.com</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '15px', color: '#fff', fontSize: '1.1rem' }}>
+                <FaPhone style={{ color: '#ccc', fontSize: '1.3rem' }} />
+                <span>+91 75648-25637</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '15px', color: '#fff', fontSize: '1.1rem' }}>
+                <FaMapMarkerAlt style={{ color: '#ccc', fontSize: '1.3rem' }} />
+                <span>Bihar, India</span>
+              </div>
+            </div>
+
+            {/* Social Links (Moved from bottom) */}
+            <div style={{ marginTop: '50px', display: 'flex', gap: '25px' }}>
+              <a href="mailto:kunalraj845454@gmail.com" style={{ color: '#ea4335', fontSize: '1.8rem', transition: 'transform 0.3s' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
+                <FaEnvelope />
+              </a>
+              <a href="https://www.instagram.com/k_kunalraj12/" target="_blank" style={{ color: '#e1306c', fontSize: '1.8rem', transition: 'transform 0.3s' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
+                <FaInstagram />
+              </a>
+              <a href="https://linkedin.com/in/kunal-raj-107704263/" target="_blank" style={{ color: '#0077b5', fontSize: '1.8rem', transition: 'transform 0.3s' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
+                <FaLinkedin />
+              </a>
+              <a href="https://github.com/mrdeerek" target="_blank" style={{ color: '#fff', fontSize: '1.8rem', transition: 'transform 0.3s' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
+                <FaGithub />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Form */}
+          <form ref={form} style={{ display: 'flex', flexDirection: 'column', gap: '20px', background: 'rgba(0,0,0,0.2)', padding: '30px', borderRadius: '20px' }} onSubmit={sendEmail}>
             <div>
               <label style={{ display: 'block', marginBottom: '8px', color: '#ccc', fontSize: '0.9rem' }}>Name</label>
-              <input name="user_name" type="text" required placeholder="Your Name" style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)', color: 'white', fontSize: '1rem', outline: 'none' }} />
+              <input name="user_name" type="text" required placeholder="Your Name" style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white', fontSize: '1rem', outline: 'none' }} />
             </div>
             <div>
               <label style={{ display: 'block', marginBottom: '8px', color: '#ccc', fontSize: '0.9rem' }}>Email ID</label>
-              <input name="user_email" type="email" required placeholder="your@email.com" style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)', color: 'white', fontSize: '1rem', outline: 'none' }} />
+              <input name="user_email" type="email" required placeholder="your@email.com" style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white', fontSize: '1rem', outline: 'none' }} />
             </div>
             <div>
               <label style={{ display: 'block', marginBottom: '8px', color: '#ccc', fontSize: '0.9rem' }}>Issue / Message</label>
-              <textarea name="message" required rows={4} placeholder="How can I help you?" style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(0,0,0,0.2)', color: 'white', fontSize: '1rem', outline: 'none', resize: 'vertical' }} />
+              <textarea name="message" required rows={5} placeholder="How can I help you?" style={{ width: '100%', padding: '12px 16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.05)', color: 'white', fontSize: '1rem', outline: 'none', resize: 'vertical' }} />
             </div>
             <button type="submit" disabled={loading} style={{
-              padding: '14px',
+              padding: '16px',
               background: loading ? '#555' : 'linear-gradient(90deg, #00cec9, #6c5ce7)',
               color: 'white',
               border: 'none',
@@ -527,18 +580,6 @@ function PortfolioContent() {
             </button>
           </form>
 
-          <div style={{ marginTop: '40px', display: 'flex', justifyContent: 'center', gap: '30px' }}>
-            <a href="https://www.instagram.com/k_kunalraj12/" target="_blank" style={{ color: '#e1306c', fontSize: '1.8rem', transition: 'transform 0.3s' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
-              <FaInstagram />
-            </a>
-            <a href="https://linkedin.com/in/kunal-raj-107704263/" target="_blank" style={{ color: '#0077b5', fontSize: '1.8rem', transition: 'transform 0.3s' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
-              <FaLinkedin />
-            </a>
-            <a href="https://github.com/mrdeerek" target="_blank" style={{ color: '#fff', fontSize: '1.8rem', transition: 'transform 0.3s' }} onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.2)'} onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}>
-              <FaGithub />
-            </a>
-          </div>
-
         </div>
       </section >
     </>
@@ -546,12 +587,27 @@ function PortfolioContent() {
 }
 
 function App() {
+  const [pages, setPages] = useState(4.2);
+
+  useEffect(() => {
+    const handleResize = () => {
+      // Mobile needs significantly more scroll space due to stacked layout
+      setPages(window.innerWidth < 768 ? 10 : 5.5);
+    };
+
+    // Initial check
+    handleResize();
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <>
       <Navbar />
       <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
         <color attach="background" args={['#050510']} />
-        <ScrollControls pages={6} damping={0.25}>
+        <ScrollControls pages={pages} damping={0.25}>
           <Scene />
           <Scroll html style={{ width: '100%' }}>
             <PortfolioContent />

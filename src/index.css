@@ -48,11 +48,16 @@ p {
 }
 
 .section {
-  height: 100vh;
+  min-height: 80vh;
+  /* Increased from 60vh for better spacing */
+  height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 10vw;
+  padding: 100px 10vw;
+  /* Increased padding to create gaps */
+  position: relative;
+  z-index: 1;
 }
 
 .section-right {
@@ -68,28 +73,64 @@ p {
 /* --- Responsive Utility Classes --- */
 
 /* About Section */
+/* About Section */
+/* About Section */
 .about-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  max-width: 1200px;
+  justify-content: space-between;
+  gap: 40px;
   width: 100%;
+  max-width: 1200px;
+  flex-wrap: wrap;
+  /* Safety wrap for small screens */
+}
+
+/* Text Side - Approx 55% */
+.about-left {
+  flex: 1 1 500px;
+  /* Grow, shrink, base width 500px */
 }
 
 .about-stats {
   display: flex;
   gap: 40px;
+  margin-top: 30px;
+  /* Space between text and stats */
+}
+
+/* Skills Side - Approx 40% */
+.about-glass-card.about-right {
+  flex: 1 1 400px;
+  /* Grow, shrink, base width 400px */
+  margin-top: 0;
+  /* Align with text */
+  max-width: 100%;
+}
+
+/* Base styles for glass card reused */
+.about-glass-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
 }
 
 /* Experience Section */
 .experience-container {
   display: flex;
-  flex-direction: column;
-  gap: 40px;
-  max-width: 900px;
+  flex-direction: row;
+  gap: 30px;
   width: 100%;
-  position: relative;
+  max-width: 1200px;
+  /* Wider container for side-by-side */
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 .experience-card {
@@ -100,18 +141,17 @@ p {
   border-right: 1px solid rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
-  margin-left: 50px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+  /* Flex Layout Updates */
+  flex: 1;
+  min-width: 300px;
+  /* Ensure readablity on small screens */
+  margin-left: 0;
 }
 
 .timeline-line {
-  position: absolute;
-  left: 20px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: rgba(255, 255, 255, 0.1);
-  display: block;
+  display: none;
 }
 
 /* Projects Section */
@@ -130,10 +170,19 @@ p {
   backdrop-filter: blur(10px);
   padding: 40px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  /* Side Borders (approx 3mm ~ 11-12px) */
+  border-left: 12px solid #00cec9;
+  border-right: 12px solid #6c5ce7;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
   width: 100%;
-  max-width: 600px;
+  max-width: 100%;
+  /* Full Screen Mode */
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+  /* Ensure borders are included in width */
 }
 
 /* --- Media Queries --- */
