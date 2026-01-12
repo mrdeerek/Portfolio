@@ -1,0 +1,201 @@
+/* Navbar.css */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    padding: 0.8rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: #EBEAE5;
+    /* Bone/Beige color from reference */
+    border-radius: 100px;
+    /* Pill shape */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #000;
+    /* Black text */
+    cursor: pointer;
+    letter-spacing: -0.02em;
+}
+
+.brand-logo {
+    color: #000;
+    /* Black icon */
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Optional: box for the logo if needed, but plain is fine */
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    color: #000;
+    /* Black text */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #000;
+    opacity: 0.6;
+    /* Subtle hover effect instead of color change */
+}
+
+/* Removing the complex underline to match the clean reference */
+.nav-link.active::after {
+    display: none;
+}
+
+.nav-cta {
+    background: #000;
+    /* Solid black button */
+    color: #fff;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+    opacity: 0.8;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile Menu Elements (Hidden on Desktop) */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1001;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #000;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.mobile-cta {
+    display: none;
+    margin-top: 20px;
+    background: #00cec9;
+    /* Differentiate a bit */
+    color: #000;
+    text-align: center;
+}
+
+.desktop-cta {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+/* Hamburger Animation */
+.bar.open:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+}
+
+.bar.open:nth-child(2) {
+    opacity: 0;
+}
+
+.bar.open:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        width: 90%;
+        padding: 0.8rem 1.5rem;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .desktop-cta {
+        display: none;
+    }
+
+    /* Mobile Overlay Menu */
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        /* Below navbar */
+        left: 0;
+        right: 0;
+        background: rgba(235, 234, 229, 0.95);
+        /* Match navbar color */
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        gap: 2rem;
+        border-radius: 20px;
+        width: 90%;
+        margin: 0 auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+        /* Animation states */
+        transform: translateY(-20px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-link {
+        font-size: 1.2rem;
+        width: 100%;
+        text-align: center;
+        display: block;
+        padding: 10px;
+    }
+
+    .mobile-cta {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+    }
+}
